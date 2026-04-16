@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: #0d0f14;
+    --color-bg-secondary: #141720;
+    --color-bg-card: #1a1e2e;
+    --color-bg-hover: #1e2436;
+    --color-border: rgba(255,255,255,0.07);
+    --color-accent: #7c5cfc;
+    --color-accent-glow: rgba(124,92,252,0.35);
+    --color-accent2: #38bdf8;
+    --color-text-primary: #e8eaf0;
+    --color-text-secondary: #8b93a8;
+    --color-success: #34d399;
+    --color-error: #f87171;
+    --color-warning: #fbbf24;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply h-full;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(124,92,252,0.4);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(124,92,252,0.7); }
+}
+
+@layer utilities {
+  /* ── Glassmorphism cards ── */
+  .glass-card {
+    background: rgba(26,30,46,0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+  }
+
+  /* ── Accent gradient ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #7c5cfc 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-border {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(124,92,252,0.6), rgba(56,189,248,0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ── Glow effects ── */
+  .glow-accent {
+    box-shadow: 0 0 24px rgba(124,92,252,0.25), 0 0 8px rgba(124,92,252,0.15);
+  }
+  .glow-accent-hover:hover {
+    box-shadow: 0 0 32px rgba(124,92,252,0.4), 0 0 12px rgba(124,92,252,0.25);
+  }
+
+  /* ── Typing indicator ── */
+  .typing-dot {
+    animation: typingBounce 1.4s infinite ease-in-out both;
+  }
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  .typing-dot:nth-child(3) { animation-delay: 0s; }
+
+  @keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ── Shimmer loading ── */
+  .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+  /* ── Progress bar animation ── */
+  @keyframes progressPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ── Fade in slide up ── */
+  .animate-fade-up {
+    animation: fadeUp 0.35s ease-out both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Scale in ── */
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out both;
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── Pulse dot (status) ── */
+  .status-dot-pulse {
+    animation: dotPulse 2s infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+
+  /* ── react-markdown overrides ── */
+  .markdown-body p { @apply mb-3 leading-relaxed; }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3 { @apply font-semibold mb-2 mt-4; }
+  .markdown-body h1 { @apply text-lg; }
+  .markdown-body h2 { @apply text-base; }
+  .markdown-body h3 { @apply text-sm; }
+  .markdown-body ul { @apply list-disc list-inside mb-3 space-y-1; }
+  .markdown-body ol { @apply list-decimal list-inside mb-3 space-y-1; }
+  .markdown-body code {
+    @apply px-1.5 py-0.5 rounded text-xs font-mono;
+    background: rgba(124,92,252,0.15);
+    color: #a78bfa;
+  }
+  .markdown-body pre {
+    @apply p-4 rounded-lg mb-3 overflow-x-auto text-xs;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--color-border);
+  }
+  .markdown-body pre code { background: transparent; padding: 0; }
+  .markdown-body blockquote {
+    @apply pl-4 py-1 mb-3 text-sm;
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-text-secondary);
+  }
+  .markdown-body table { @apply w-full text-sm mb-3 border-collapse; }
+  .markdown-body th, .markdown-body td { @apply px-3 py-2 text-left; border: 1px solid var(--color-border); }
+  .markdown-body th { background: rgba(124,92,252,0.1); font-weight: 600; }
+  .markdown-body strong { @apply font-semibold; color: var(--color-text-primary); }
+  .markdown-body a { color: var(--color-accent2); text-decoration: underline; }
+}
